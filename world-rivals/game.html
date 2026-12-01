@@ -1905,14 +1905,8 @@ async function showPano(target){
   if(wrWarmFrame&&wrWarmPano===target.pano&&wrWarmFrame.src===source){frame=wrWarmFrame;wrWarmFrame=null;wrWarmPano='';frame.removeAttribute('aria-hidden');frame.style.cssText='';}
   else{wrRemoveWarmFrame();frame=document.createElement('iframe');frame.className='google-share-iframe';frame.src=source;}
   frame.title='Google Maps · Street View interactivo';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='fullscreen; accelerometer; gyroscope';frame.allowFullscreen=true;
-  const rescue=document.createElement('div');rescue.className='wr-pano-rescue';
-  rescue.innerHTML='<span>Si Street View no aparece, puedes reintentar la vista.</span><button class="btn btn-secondary btn-small" type="button">↻ Reintentar Street View</button>';
-  rescue.querySelector('button').addEventListener('click',()=>showPano(target));
-  let loaded=false;
-  frame.addEventListener('load',()=>{if(rid!==panoRequestId)return;loaded=true;rescue.classList.remove('wr-pano-rescue-visible');});
   frame.addEventListener('error',()=>{if(rid===panoRequestId)showPanoError('No se pudo mostrar Street View. Comprueba Internet y permisos de Google Maps.');});
-  root.appendChild(frame);panoFrame=frame;root.appendChild(rescue);
-  setTimeout(()=>{if(rid===panoRequestId&&root.contains(frame))rescue.classList.add('wr-pano-rescue-visible');},13500);
+  root.appendChild(frame);panoFrame=frame;
   // No se toca el nombre comercial ni la atribución obligatoria de Google.
   const mask=document.createElement('div');mask.className='pano-location-mask';mask.innerHTML='<span>Zona tapada · sin pista</span>';root.appendChild(mask);
  }catch(e){showPanoError(e.message||'No se pudo cargar Google Street View.');}
