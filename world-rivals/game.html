@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101116">
-<title>World Rivals V14.7.5</title>
-<meta name="worldrivals-version" content="14.7.5">
+<title>World Rivals V14.7.8</title>
+<meta name="worldrivals-version" content="14.7.8">
 <meta name="worldrivals-build-type" content="full-standalone-game">
 <meta name="worldrivals-map-patch" content="liberty-vector-recovery-v14.7.2">
 <meta name="worldrivals-room-patch" content="supabase-v14.7">
@@ -832,7 +832,19 @@ body.wr11-in-game .pano-badge,body.wr11-in-game .play-hud{backdrop-filter:none!i
 @media(max-width:690px) and (orientation:portrait){#resultBanner.wr-round-map{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(210px,1fr) auto;gap:8px;padding:8px}#resultBanner.wr-round-map .result-inner{max-height:none;align-self:start;padding:9px}#resultBanner.wr-round-map .result-icon{display:none}#resultBanner.wr-round-map h2{font-size:17px;margin:4px 0}#resultBanner.wr-round-map .result-score{margin:4px 0}#resultBanner.wr-round-map .result-inner p{margin:5px 0}.wr-round-map-head,.wr-round-map-legend{padding:7px 9px}}
 @media(max-height:460px) and (orientation:landscape){#resultBanner.wr-round-map{padding:7px;gap:8px}#resultBanner.wr-round-map .result-icon{display:none}#resultBanner.wr-round-map .result-inner h2{font-size:17px;margin:4px 0}#resultBanner.wr-round-map .result-inner{padding:9px}.wr-round-map-head,.wr-round-map-legend{padding:6px 9px}}
 </style>
-</head>
+<style id="wr77-css">
+#homeScreen .home-dashboard{margin:0 0 28px}#homeScreen .wr77-section{font-size:13px;font-weight:900;letter-spacing:.18em;color:#d1e4f2;margin:25px 0 13px}#homeScreen .wr77-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:530px}#homeScreen .wr77-controls>.btn{width:100%;min-height:55px;max-width:none;white-space:normal}#homeScreen .wr77-controls small{display:block;font-size:10px;margin-top:3px;letter-spacing:.05em}#homeScreen .wr77-daily{grid-column:1/-1;max-width:260px}#homeScreen .wr77-daily>.btn{width:100%}.wr77-ranked{background:linear-gradient(125deg,#76511c,#312238)!important;border:1px solid #e8ba6a!important;color:#ffe4a0!important}.wr77-casual{background:linear-gradient(125deg,#174453,#15273b)!important;border:1px solid #5ccadd!important;color:#dcfcff!important}
+#wr77Match{position:fixed;inset:0;z-index:2147481500;display:grid;place-items:center;background:#111822d9;backdrop-filter:blur(8px);color:#fff;padding:22px;text-align:center}#wr77Match[hidden]{display:none!important}#wr77Match.wr77-versus{background:#000;backdrop-filter:none}#wr77Search{width:min(440px,100%);background:#151c28;border:1px solid #547786;padding:30px;border-radius:20px;box-shadow:0 20px 70px #0009}#wr77Search[hidden],#wr77Duel[hidden]{display:none}#wr77Match h2{margin:12px 0;font-size:clamp(20px,4vw,36px)}.wr77-spinner{width:55px;height:55px;border:3px solid #293741;border-top-color:#6bf6ff;border-radius:50%;margin:12px auto;animation:wr77spin .8s linear infinite}@keyframes wr77spin{to{transform:rotate(360deg)}}#wr77Duel{width:min(900px,100%);position:relative;overflow:hidden;padding:32px 0}.wr77-vs{font-size:clamp(66px,13vw,138px);font-weight:1000;font-style:italic;line-height:1;letter-spacing:-.13em;padding-right:.13em;color:#fff;text-shadow:4px 4px #b51a43,-4px -3px #187fa8,0 0 30px #fff8;animation:wr77impact .65s cubic-bezier(.12,.8,.25,1) both}.wr77-vs::after{content:'';display:block;width:70%;height:4px;margin:12px auto 28px;background:linear-gradient(90deg,transparent,#30e6ff,#fff,#ff3156,transparent);transform:skew(-30deg);box-shadow:0 0 22px #fff}.wr77-fighters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,12vw,140px);align-items:start}.wr77-fighter{min-width:0;animation:wr77left .85s cubic-bezier(.15,.8,.3,1) both}.wr77-fighter+ .wr77-fighter{animation-name:wr77right}.wr77-av{width:min(100%,220px);aspect-ratio:1;margin:auto;filter:drop-shadow(0 0 24px #35d4ff70)}.wr77-fighter+ .wr77-fighter .wr77-av{filter:drop-shadow(0 0 24px #ff315670)}.wr77-name{font-size:clamp(15px,3vw,26px);font-weight:900;margin-top:15px;overflow-wrap:anywhere}.wr77-sub{color:#aab8ca;font-size:13px;margin-top:6px}.wr77-mode{font-size:12px;letter-spacing:.3em;font-weight:900;color:#8ce8ff;margin-bottom:12px}@keyframes wr77left{from{transform:translateX(-110vw);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes wr77right{from{transform:translateX(110vw);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes wr77impact{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.wr77-fighter,.wr77-vs,.wr77-spinner{animation:none}}body.wr77-public #micSettingsBtn,body.wr77-public #chatToggleBtn,body.wr77-public #lobbyMicBtn,body.wr77-public #lobbyFriendsBtn{display:none!important}
+
+/* V14.7.8: private lobby never appears during public duels. */
+body.wr77-public #lobbyScreen,body.wr77-public #leaveGameBtn,body.wr77-public #retrySoloBtn{display:none!important}
+#wr77Match.wr78-preparing{background:#121c29;backdrop-filter:none}
+#wr77Cancel[hidden]{display:none!important}
+#homeScreen .feature-strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px!important;margin:12px 0 34px!important}
+#homeScreen .feature-strip>.feature{min-width:0!important;margin:0!important;gap:12px!important}
+#homeScreen .feature-strip .feature b{white-space:normal!important;overflow-wrap:anywhere;line-height:1.35}
+@media(max-width:900px){#homeScreen .feature-strip{grid-template-columns:1fr!important;gap:20px!important}}
+</style></head>
 <body><div id="wr47Load" class="wr47-load" role="status" aria-live="polite" aria-label="Cargando WORLD RIVALS">
  <div class="wr47-load-photo" aria-hidden="true"></div>
  <div class="wr47-load-content">
@@ -859,7 +871,7 @@ body.wr11-in-game .pano-badge,body.wr11-in-game .play-hud{backdrop-filter:none!i
    <div class="eyebrow">🌍 EL MUNDO ES TU TABLERO</div>
    <h1 id="wr49Glitch" class="wr49-glitch" aria-label="¿Sabes dónde estás?"><span class="wr49-baseline" aria-hidden="true"><span class="wr49-line" id="wr49LineA">¿SABES</span><span class="wr49-line" id="wr49LineB">DÓNDE <span class="accent">ESTÁS?</span></span></span><span class="wr49-artifacts" id="wr49Artifacts" aria-hidden="true"></span></h1>
    <p>Explora panorámicas reales de calles: gira, muévete cuando haya imágenes conectadas y haz zoom. Usamos el Street View de V8.6 con una clave pública de Google ya integrada: el juego busca coordenadas aleatorias por países y comprueba si hay una panorámica disponible. Para funcionar, la clave debe estar autorizada en Google Cloud para la web donde se publique. Juega solo o crea una sala con tus amigos; cada ronda comprueba una calle distinta antes de comenzar.</p>
-   <div class="hero-buttons wr-hero-controls"><div class="wr-hero-create-stack"><button class="btn btn-primary" id="heroCreate" type="button">＋ CREAR SALA</button><button class="btn wr-daily-btn" id="heroDaily" type="button" aria-label="Jugar desafío diario"><span>📅 DIARIO</span><span id="wrDailyStreak" class="wr-daily-streak">🔥 0</span></button><small id="wrDailyHint" class="wr-daily-hint">Una partida por día · se reinicia a medianoche</small></div><button class="btn btn-secondary" id="heroSolo" type="button">▶ JUGAR SOLO</button></div>
+   <div class="hero-buttons wr-hero-controls wr77-controls"><button class="btn btn-primary" id="heroCreate" type="button">＋ CREAR SALA</button><button class="btn btn-secondary" id="heroSolo" type="button">▶ JUGAR SOLO</button><button class="btn wr77-ranked" id="wr77Ranked" type="button">🏆 CLASIFICATORIA <small id="wr77RankLabel">Bronce · 100 ELO</small></button><button class="btn wr77-casual" id="wr77Casual" type="button">⚡ MODO ONLINE <small>1 VS 1 · sin rango</small></button><div class="wr77-daily"><button class="btn wr-daily-btn" id="heroDaily" type="button" aria-label="Jugar desafío diario"><span>📅 DIARIO</span><span id="wrDailyStreak" class="wr-daily-streak">🔥 0</span></button><small id="wrDailyHint" class="wr-daily-hint">Una partida por día · se reinicia a medianoche</small></div></div>
   </div>
   <div class="hero-art"><div class="orbit"><div class="globe">🌐</div><div class="orbit-label one">📍 CALLES DEL MUNDO</div><div class="orbit-label two">⚡ MULTIJUGADOR</div><div class="orbit-label three">✦ WORLD CHAMPION</div></div></div>
  </section>
@@ -868,13 +880,6 @@ body.wr11-in-game .pano-badge,body.wr11-in-game .play-hud{backdrop-filter:none!i
 <style id="wr4-v4-ui-hotfix">
 .wr4-entrances{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;margin:0 0 26px!important}.wr4-feature,.wr4-shop-entry{min-height:206px!important;padding:22px 22px 22px 24px!important;border-radius:26px!important;border:1px solid rgba(149,176,214,.34)!important;background:linear-gradient(135deg,rgba(18,22,36,.98),rgba(15,18,31,.95))!important;box-shadow:0 18px 38px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)!important;align-items:flex-start!important;position:relative!important;overflow:hidden!important}.wr4-feature::before,.wr4-shop-entry::before{content:"";position:absolute;inset:12px;border-radius:19px;border:1px solid rgba(255,255,255,.08);pointer-events:none}.wr4-feature::after,.wr4-shop-entry::after{content:"";position:absolute;left:18px;right:18px;bottom:12px;height:8px;border-radius:999px;background:linear-gradient(90deg,rgba(50,245,255,.14),rgba(157,92,255,.35),rgba(255,204,89,.2))}.wr4-worldpass-panel{border-color:rgba(93,230,255,.45)!important;background:radial-gradient(circle at 15% 18%,rgba(0,208,255,.18),transparent 28%),linear-gradient(135deg,rgba(15,28,44,.98),rgba(13,18,31,.97))!important}.wr4-shop-panel{border-color:rgba(187,111,255,.40)!important;background:radial-gradient(circle at 85% 18%,rgba(182,74,255,.17),transparent 25%),linear-gradient(135deg,rgba(26,20,47,.98),rgba(19,17,33,.97))!important}.wr4-feature .wr4-entry-icon,.wr4-shop-entry .wr4-entry-icon{width:94px!important;height:94px!important;font-size:48px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 12px 30px rgba(0,0,0,.32),0 0 20px rgba(122,173,255,.20)!important}.wr4-worldpass-panel .wr4-entry-icon{background:linear-gradient(145deg,#20395c,#11243a)!important}.wr4-shop-panel .wr4-entry-icon{background:linear-gradient(145deg,#224467,#292560)!important}.wr4-feature strong,.wr4-shop-entry strong{font-size:23px!important;line-height:1.08!important;letter-spacing:.03em!important;margin-top:3px!important}.wr4-feature small,.wr4-shop-entry small{font-size:13px!important;line-height:1.45!important;color:#d2d9e5!important;max-width:38ch!important}.wr4-shop-entry .wr4-currency-chip{margin-top:18px!important;display:inline-flex!important;font-size:15px!important;padding:10px 16px!important;border-radius:16px!important;background:linear-gradient(180deg,#583e14,#2f2410)!important;border-color:rgba(255,217,107,.55)!important;box-shadow:0 10px 22px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14)!important}.feature-strip{grid-template-columns:repeat(4,minmax(0,1fr))!important}.wr4-tier-meta .wr4-shop-desc{display:block;margin-top:8px;color:#bfc8d8;font-size:11px;line-height:1.35}.wr4-item-emoji{font-size:44px!important}@media(max-width:980px){.wr4-entrances{grid-template-columns:1fr!important}.feature-strip{grid-template-columns:1fr 1fr!important}}@media(max-width:680px){.wr4-feature,.wr4-shop-entry{min-height:168px!important;padding:18px!important}.wr4-feature .wr4-entry-icon,.wr4-shop-entry .wr4-entry-icon{width:74px!important;height:74px!important;font-size:38px!important}.wr4-feature strong,.wr4-shop-entry strong{font-size:18px!important}.feature-strip{grid-template-columns:1fr!important}}
 </style>
- <section class="wr4-entrances" aria-label="World Pass y Tienda">
-  <button type="button" class="wr4-feature wr4-worldpass-panel" data-wr4-open="free"><span class="wr4-entry-icon">🌍</span><span><strong>WORLD PASS · 50 NIVELES</strong><small>Gratis con tus partidas · el nivel 50 desbloquea el nombre dorado 👑</small></span></button>
-  <button type="button" class="wr4-shop-entry wr4-shop-panel" data-wr4-open="shop"><span class="wr4-entry-icon">🛒</span><span><strong>TIENDA · 200 COSMÉTICOS</strong><small>Skins, auras, estelas, marcos y mucho más. Solo artículos prémium, sin premios comunes del World Pass.</small><span class="wr4-currency-chip wr4-top-coins">🪙 <span data-wr4-credits>0</span> CRÉDITOS</span></span></button>
- </section>
- <section class="feature-strip">
-<div class="feature"><div class="feature-icon">🌐</div><div><b>Inventario de skins y protección de fotos</b><small>Elige tus skins compradas desde Personalizar, quítalas cuando quieras y evita capturas de la tienda como avatar.</small></div></div><div class="feature"><div class="feature-icon">⚡</div><div><b>OpenFreeMap Liberty original</b><small>MapLibre actualizado, recuperación de capas vectoriales y diagnóstico de conexión.</small></div></div><div class="feature"><div class="feature-icon">🔥</div><div><b>Racha del Diario</b><small>Mantén tu racha diaria. El anfitrión conserva la precarga secuencial.</small></div></div>
-</section>
   <div class="home-dashboard">
   <section class="play-grid">
   <article class="play-card">
@@ -893,6 +898,13 @@ body.wr11-in-game .pano-badge,body.wr11-in-game .play-hud{backdrop-filter:none!i
   <section class="identity-panel"><div class="section-head"><div><h2>Tu identidad</h2><p>Que se note quién ha llegado a la partida.</p></div><button class="btn btn-secondary btn-small" id="editProfileBtn">✎ Personalizar</button></div>
  <div class="play-card identity-card"><div id="homeAvatar" class="avatar"></div><div style="flex:1;min-width:0"><div><span id="homeFlag">🇪🇸</span> <b id="homeName" class="normal-name">Invitado</b><span id="wr4TitleBadge" class="wr4-display-title" style="display:none"></span></div><small class="muted">Tu identidad Ultra · toca Personalizar</small></div><button class="btn btn-secondary btn-small" id="homeFriendsBtn">👥 Mis amigos</button></div><div class="identity-footer">◈ IDENTIDAD // WORLD RIVALS</div></section>
   </div>
+<h2 class="wr77-section">TIENDA Y WORLD PASS</h2>
+ <section class="wr4-entrances" aria-label="World Pass y Tienda">
+  <button type="button" class="wr4-shop-entry wr4-shop-panel" data-wr4-open="shop"><span class="wr4-entry-icon">🛒</span><span><strong>TIENDA · 200 COSMÉTICOS</strong><small>Skins, auras, estelas, marcos y mucho más. Solo artículos prémium, sin premios comunes del World Pass.</small><span class="wr4-currency-chip wr4-top-coins">🪙 <span data-wr4-credits>0</span> CRÉDITOS</span></span></button>
+  <button type="button" class="wr4-feature wr4-worldpass-panel" data-wr4-open="free"><span class="wr4-entry-icon">🌍</span><span><strong>WORLD PASS · 50 NIVELES</strong><small>Gratis con tus partidas · el nivel 50 desbloquea el nombre dorado 👑</small></span></button>
+ </section>
+ <h2 class="wr77-section">NOVEDADES · V14.7.8</h2>
+ <section class="feature-strip"><div class="feature"><div class="feature-icon">🏆</div><div><b>Entrada directa al duelo</b><small>Clasificatoria y Online pasan del VS a la partida sin mostrar la sala privada.</small></div></div><div class="feature"><div class="feature-icon">⚡</div><div><b>Duelos sin salida accidental</b><small>Sin botón de abandonar durante la partida. Novedades con más espacio.</small></div></div><div class="feature"><div class="feature-icon">🔥</div><div><b>Racha del Diario</b><small>Mantén tu racha diaria. El anfitrión conserva la precarga secuencial.</small></div></div></section>
 </main>
 <section id="lobbyScreen" class="main hidden"><div class="lobby-wrap"><button class="back-link" id="lobbyBack">← Volver al inicio</button><div class="lobby-card">
  <div class="lobby-top"><div><div class="eyebrow">SALA PRIVADA · <span id="lobbyState">ESPERANDO JUGADORES</span></div><h1>Prepara la partida</h1><div class="muted" style="font-size:12px">Invita desde Amigos o comparte el código de seis caracteres.</div></div><div><div class="tiny muted" style="margin-bottom:7px;text-align:center">CÓDIGO DE SALA · TOCA PARA COPIAR</div><div id="roomCodeDisplay" class="room-code">------</div></div></div>
@@ -1275,6 +1287,7 @@ let wrGuestSyncInterval=null;
 let wrJoinWatchdog=null,wrJoinRetryCount=0,wrJoinNonce=0,wrJoinTargetCode='';
 function wrClearJoinWatchdog(){if(wrJoinWatchdog)clearTimeout(wrJoinWatchdog);wrJoinWatchdog=null;}
 function wrJoinFailed(msg){
+ if(wr78EnteringMatch){wr78EnteringMatch=false;wr78ClearPrepTimer();wr77Overlay(false);document.body.classList.remove('wr77-public');}
  wrClearJoinWatchdog();wrJoinNonce++;wrJoinTargetCode='';
  cleanupRoom();setScreen('home');
  const text='No se pudo conectar a la sala. '+String(msg||'Comprueba la conexión y que el anfitrión esté conectado.');
@@ -1341,19 +1354,30 @@ function wrStopGuestSync(){
 
 // Cambia las pantallas sin depender de las librerías opcionales.
 let wr43SwitchJob=null, wr43PendingScreen=null;
-function wr43ApplyScreen(s){
+let wr78EnteringMatch=false;
+function wr43ApplyScreen(s,animateArrival=true){
   $('homeScreen').classList.toggle('hidden',s!=='home');
   $('lobbyScreen').classList.toggle('hidden',s!=='lobby');
   $('gameScreen').classList.toggle('hidden',s!=='game');
   window.scrollTo(0,0);
   const current=$(s==='home'?'homeScreen':s==='lobby'?'lobbyScreen':'gameScreen');
   current.classList.remove('wr43-screen-enter');void current.offsetWidth;
-  current.classList.add('wr43-screen-enter');
+  if(animateArrival)current.classList.add('wr43-screen-enter');
   if(s==='game')requestAnimationFrame(()=>{if(guessMap)guessMap.resize();else initGuessMap();if(streetFullscreen){if(miniGuessMap)miniGuessMap.resize();else initMiniMap();}});else closeGamePanels();
   const miniSubmit=$('miniSubmitGuessBtn');if(miniSubmit)miniSubmit.disabled=false;
 }
 function setScreen(s){
   if(!['home','lobby','game'].includes(s))return;
+  // Public duels use a direct transition and never expose the private lobby.
+  if(wr78EnteringMatch){
+    if(s==='lobby')return;
+    if(s==='game'){
+      wr43ApplyScreen('game',false);
+      wr78EnteringMatch=false;
+      wr78ClearPrepTimer();wr77Overlay(false);
+      return;
+    }
+  }
   const live=['home','lobby','game'].find(v=>!$(v==='home'?'homeScreen':v==='lobby'?'lobbyScreen':'gameScreen').classList.contains('hidden'));
   if(wr43SwitchJob){wr43PendingScreen=s;return;}
   if(s===live)return;
@@ -2075,7 +2099,7 @@ function registerP2PConnection(conn){
      if(wrGuestPendingGuess&&(currentRoom?.roundStatus!=='playing'||
        currentRoom?.round!==wrGuestPendingGuess.round||guesses.some(g=>g.uid===p2pUid&&g.round===wrGuestPendingGuess.round)))wrGuestPendingGuess=null;
     if(!currentRoom)return;
-    $('gameRoomTitle').textContent='WORLD RIVALS · '+currentRoomId;
+    $('gameRoomTitle').textContent=wr78RoomTitle(currentRoomId);
     if(currentRoom.status==='lobby'){setScreen('lobby');renderLobby();}
     else if(currentRoom.status==='playing'){
      setScreen('game');if(currentRoom.roundStatus==='playing')loadRoomRound();else if(currentRoom.roundStatus==='results')showOnlineResults();setupClock();
@@ -2228,13 +2252,14 @@ async function wrCloudPoll(s){
  if(wrCloud!==s||s.polling)return;s.polling=true;
  try{
   if(s.host){
-   const rows=wrCloudCheck(await wrCloudClient.from('wr_players').select('player_id,username,payload,last_seen').eq('room_code',s.code));if(wrCloud!==s)return;
+   const rows=wrCloudCheck(await wrCloudClient.from('wr_players').select('player_id,username,payload,last_seen,ready').eq('room_code',s.code));if(wrCloud!==s)return;
    const live=new Set();
    for(const row of rows){if(row.player_id===s.uid)continue;
     if(Date.now()-Date.parse(row.last_seen)>150000){await wrCloudClient.from('wr_players').delete().eq('room_code',s.code).eq('player_id',row.player_id);continue;}
     live.add(row.player_id);wrCloudApplyRow(s,row);
    }
    for(const [id,conn] of [...p2pConnections])if(!live.has(id)){conn.close();s.seen.delete(id);}
+   if(s.match)s.matchReady=rows.length===2&&rows.every(r=>r.ready===true);
    if(s.dirty)wrCloudPublish(s);
   }else{
    const row=wrCloudCheck(await wrCloudClient.from('wr_rooms').select('round_data,last_seen').eq('code',s.code).maybeSingle());if(wrCloud!==s)return;
@@ -2266,25 +2291,25 @@ function wrCloudVoice(s){
   peer.on('disconnected',()=>{if(wrCloud===s&&!peer.destroyed)try{peer.reconnect();}catch(e){}});
  }catch(e){console.warn('Voz no disponible',e);}
 }
-async function wrCloudEnter(host,code){
- if(wrCloudBusy)return;
+async function wrCloudEnter(host,code,match=null){
+ if(wrCloudBusy||(!match&&wr78MatchLocked()))return;
  if(!host){code=String(code||'').trim().toUpperCase();if(!/^[A-Z][A-Z0-9]{5}$/.test(code)){toast('El código debe tener 6 caracteres y empezar por una letra.');return;}}
  cleanupRoom();wrCloudBusy=true;const epoch=wrCloudEpoch;let s=null;
  try{
-  const mode=$('createModeSelect')?.value==='elimination'?'elimination':'classic';
+  const mode=!match&&$('createModeSelect')?.value==='elimination'?'elimination':'classic';
   const info=$('wrJoinErrorBox');if(info){info.hidden=true;info.textContent='';}
   isSolo=false;p2pRoomClosed=false;setScreen('lobby');$('roomCodeDisplay').textContent=host?'------':code;$('lobbyPlayers').replaceChildren();$('startGameBtn').classList.add('hidden');$('lobbyState').textContent='CONECTANDO CON SUPABASE';$('lobbyHint').textContent='Identificando jugador y conectando a la base de datos…';
   const uid=await wrCloudLogin();if(epoch!==wrCloudEpoch)return;
   const me=wrCloudProfile(profileForPlayer()),payload={profile:me,events:[]};let hostId=uid;
-  if(host){for(let attempt=0;attempt<5;attempt++){code=makeRoomCode();const r=await wrCloudClient.rpc('wr_create_room',{p_code:code,p_mode:mode,p_name:me.name,p_payload:payload});if(!r.error)break;if(r.error.code!=='23505'||attempt===4)throw r.error;}}
+  if(match){code=match.code;hostId=match.hostId;}else if(host){for(let attempt=0;attempt<5;attempt++){code=makeRoomCode();const r=await wrCloudClient.rpc('wr_create_room',{p_code:code,p_mode:mode,p_name:me.name,p_payload:payload});if(!r.error)break;if(r.error.code!=='23505'||attempt===4)throw r.error;}}
   else hostId=wrCloudCheck(await wrCloudClient.rpc('wr_join_room',{p_code:code,p_name:me.name,p_payload:payload}));
-  s={host,uid,code,hostId,profile:me,events:[],seq:0,seen:new Map(),started:Date.now()};
+  s={host,uid,code,hostId,profile:me,events:[],seq:0,seen:new Map(),started:Date.now(),match};
   if(epoch!==wrCloudEpoch){await wrCloudLeave(s);return;}
-  wrCloud=s;p2pHost=host;p2pUid=uid;user={uid};p2pRoomClosed=false;currentRoomId=code;wrHostRevision=0;wrGuestRevision=-1;wrLastHostState=0;
-  if(host){currentRoom={code,hostUid:uid,status:'lobby',mode,mapsKey:wrMapsKey(),roundStatus:'waiting',round:1,rounds:5,duration:90,target:null,roundStartedAt:0,roundEndsAt:0};players=[{uid,...profileForPlayer(),score:0}];guesses=[];messages=[];renderLobby();s.dirty=true;await wrCloudPublish(s);toast('Sala creada. Código: '+code);}
+  wrCloud=s;if(match)document.body.classList.add('wr77-public');p2pHost=host;p2pUid=uid;user={uid};p2pRoomClosed=false;currentRoomId=code;wrHostRevision=0;wrGuestRevision=-1;wrLastHostState=0;
+  if(host){currentRoom={code,hostUid:uid,status:'lobby',matchKind:match?.kind||null,mode,mapsKey:wrMapsKey(),roundStatus:'waiting',round:1,rounds:5,duration:90,target:null,roundStartedAt:0,roundEndsAt:0};players=[{uid,...profileForPlayer(),score:0}];guesses=[];messages=[];renderLobby();s.dirty=true;await wrCloudPublish(s);if(!match)toast('Sala creada. Código: '+code);}
   else{s.conn=wrCloudConn(hostId,s,false);p2pHostConn=s.conn;registerP2PConnection(s.conn);wrStartGuestSync();$('roomCodeDisplay').textContent=code;$('lobbyHint').textContent='Esperando la primera sincronización del anfitrión…';}
   if(wrCloud!==s)return;
-  $('gameRoomTitle').textContent='WORLD RIVALS · '+code;wrCloudStart(s);wrCloudVoice(s);
+  $('gameRoomTitle').textContent=wr78RoomTitle(code);wrCloudStart(s);if(!match)wrCloudVoice(s);if(match){wr77Accept(s).catch(e=>{if(wrCloud===s)wrJoinFailed(wrCloudError(e));});}
  }catch(e){if(epoch===wrCloudEpoch){console.error('Supabase sala',e);wrJoinFailed(wrCloudError(e));}}finally{wrCloudBusy=false;}
 }
 async function wrCloudLeave(s){
@@ -2292,7 +2317,7 @@ async function wrCloudLeave(s){
  try{if(s.host)await wrCloudClient.from('wr_rooms').delete().eq('code',s.code).eq('host_id',s.uid);
  else await wrCloudClient.from('wr_players').delete().eq('room_code',s.code).eq('player_id',s.uid);}catch(e){console.warn('Salir de sala',e);}
 }
-function wrCloudCleanup(){wrCloudEpoch++;const s=wrCloud;wrCloud=null;if(!s)return;clearInterval(s.timer);clearInterval(s.heartbeat);if(s.channel)wrCloudClient.removeChannel(s.channel).catch(()=>{});wrCloudLeave(s);}
+function wrCloudCleanup(){wrCloudEpoch++;const s=wrCloud;wrCloud=null;if(s?.match){wr78EnteringMatch=false;wr78ClearPrepTimer();wr77Overlay(false);document.body.classList.remove('wr77-public');}if(!s)return;clearInterval(s.timer);clearInterval(s.heartbeat);if(s.channel)wrCloudClient.removeChannel(s.channel).catch(()=>{});wrCloudLeave(s);}
 
 async function createRoom(){return wrCloudEnter(true);}
 async function joinRoom(code){return wrCloudEnter(false,code);}
@@ -2468,6 +2493,7 @@ function wrLoadElo(){
 }
 function wrEloRender(){const el=$('wrEloValue');if(el)el.textContent=wrLoadElo().elo.toLocaleString('es-ES')}
 function wrEloSettle(id,total,rounds,rank,totalPlayers){
+ if(currentRoom?.matchKind)return wr77Settle(id,total);
  const state=wrLoadElo();
  const existing=state.history.find(x=>x.id===id);
  if(existing){wrEloRender();return existing}
@@ -2586,15 +2612,16 @@ function renderLobby(){
  $('lobbyPlayers').innerHTML=players.map(p=>playerRow(p,p.uid===currentRoom.hostUid)).join('');
  $('lobbyEmpty').classList.toggle('hidden',players.length>1);
  const host=p2pHost;
- $('startGameBtn').classList.toggle('hidden',!host);
+ $('startGameBtn').classList.toggle('hidden',!host||!!wrCloud?.match);
  if(currentRoom.status==='lobby')$('modeSelect').value=currentRoom.mode||'classic';$('roundSelect').value=currentRoom.mode==='elimination'?'auto':String(currentRoom.rounds||5);$('timeSelect').value=String(currentRoom.duration||90);
- $('modeSelect').disabled=!host||currentRoom.status!=='lobby';$('roundSelect').disabled=!host||currentRoom.mode==='elimination';$('timeSelect').disabled=!host;
+ $('modeSelect').disabled=!!wrCloud?.match||!host||currentRoom.status!=='lobby';$('roundSelect').disabled=!!wrCloud?.match||!host||currentRoom.mode==='elimination';$('timeSelect').disabled=!!wrCloud?.match||!host;
   $('roundSelect').title=currentRoom.mode==='elimination'?'Automático: una ronda por eliminación hasta que quede un campeón':'';
  $('lobbyHint').textContent=host?(currentRoom.mode==='elimination'?'Modo Eliminatoria: se elimina una persona por ronda según su puntuación acumulada. Necesitas al menos dos jugadores.':'Eres el anfitrión. Puedes iniciar cuando estén tus amigos.'):'Esperando a que el anfitrión inicie la partida.';
 }
 async function startOnlineRound(){
  if(!p2pHost||!currentRoom)return;
- 
+ if(wrCloud?.match&&(!wrCloud.matchReady||wrCloud.matchStarting))return;
+ const matchSession=wrCloud?.match?wrCloud:null;if(matchSession)matchSession.matchStarting=true;
    try{
    const mode=currentRoom.mode==='elimination'?'elimination':'classic';
    if(mode==='elimination'&&players.length<2){toast('Eliminatoria necesita al menos 2 jugadores.');return;}
@@ -2605,10 +2632,10 @@ async function startOnlineRound(){
   const duration=Math.max(30,Math.min(180,Number($('timeSelect').value)||90));
   currentRoom={...currentRoom,status:'playing',gameId:currentRoomId+':'+Date.now(),mode,mapsKey:wrMapsKey(),round:1,rounds,duration,roundStatus:'playing',target,roundStartedAt:Date.now(),roundEndsAt:Date.now()+duration*1000};
   guesses=[];roundSubmittedLocal=0;loadedRoundKey='';setScreen('game');
-  $('gameRoomTitle').textContent='WORLD RIVALS · '+currentRoomId;
+  $('gameRoomTitle').textContent=wr78RoomTitle(currentRoomId);
   $('gameFootStatus').textContent=wrMapsKey()?'Sala Supabase · coordenadas reales':'Sala Supabase · DEMO 9 calles';
   loadRoomRound();setupClock();hostPublish();
- }catch(e){console.error('startOnlineRound',e);toast(e.message||'No se pudo iniciar la ronda.');}
+ }catch(e){console.error('startOnlineRound',e);toast(e.message||'No se pudo iniciar la ronda.');}finally{if(matchSession)matchSession.matchStarting=false;}
 }
 function setupClock(){
  clearInterval(roundTimer);if(!currentRoom||currentRoom.roundStatus!=='playing')return;
@@ -2706,7 +2733,7 @@ function showFinalResults(){
     const rank=self?Math.max(0,sorted.findIndex(p=>p.uid===self.uid)):sorted.length;
     const key=String(currentRoom.gameId||currentRoom.code+':'+currentRoom.roundStartedAt);
     // Es ELO local; no es un ranking verificado por servidor.
-    if(self)wrEloShow(wrEloSettle('online:'+key,Number(self.score)||0,Number(currentRoom.rounds)||1,rank,players.length));
+    if(self){const result=wrEloSettle('online:'+key,Number(self.score)||0,Number(currentRoom.rounds)||1,rank,players.length);if(currentRoom.matchKind==='casual')wrEloHide();else wrEloShow(result);}
   }
 
  $('resultTitle').textContent='¡Partida terminada!';$('resultScore').textContent='🏆';
@@ -2718,7 +2745,7 @@ function showFinalResults(){
 function sendMessage(text){
  text=(text||'').trim().slice(0,300);if(!text)return;
  if(isSolo){toast('El chat está disponible en salas multijugador.');return;}
- if(!currentRoom||!wrCloud){toast('Entra en una sala para usar el chat.');return;}
+ if(!currentRoom||!wrCloud){toast('Entra en una sala para usar el chat.');return;}if(wrCloud.match){toast('El chat está reservado a salas privadas.');return;}
  if(p2pHost){
   messages.push({uid:p2pUid,name:profile.name,flag:profile.flag,nameColor:profile.nameColor,gold:profile.gold,text,createdAt:Date.now()});
   messages=messages.slice(-50);hostPublish();
@@ -2814,6 +2841,7 @@ function wrDailyRender(){
  btn.setAttribute('aria-label',btn.disabled?'Diario de hoy completado. Disponible mañana.':'Jugar o reintentar el Diario de hoy. Racha '+(active?d.streak:0));
 }
 function wrDailyBegin(){
+ if(wr78MatchLocked())return;
  const today=wrDayKey(),info=wrDailyRead();
  if(info.completed===today){toast('Ya completaste el Diario de hoy. Mañana estará disponible a partir de las 00:00.');wrDailyRender();return}
  if(!window.localStorage){toast('El Diario necesita almacenamiento local.');return}
@@ -2844,6 +2872,7 @@ function wrDailyScheduleMidnight(){
 }
 wrDailyScheduleMidnight();
 function startSolo(daily=false){
+ if(wr78MatchLocked())return;
  if(streetFullscreen)toggleStreetFullscreen(false);
  
  if(!daily){wrDailyActive=false;wrDailySessionDate='';}
@@ -2882,7 +2911,7 @@ async function nextSolo(){
   }
  localRound++;$('resultBanner').classList.add('hidden');wrCloseRoundResultMap();showPanoLoading('Preparando una nueva calle de Google Street View.');try{const target=await wrTakeNextRound(localRound);currentRoom.target=target;currentRoom.round=localRound;currentRoom.roundStatus='playing';loadedRoundKey='';$('roundLabel').textContent=`RONDA ${localRound} / ${localRounds}`;$('resultBanner').classList.add('hidden');$('submitGuessBtn').disabled=false;$('submitGuessBtn').textContent='Confirmar →';if(targetMarker){targetMarker.remove();targetMarker=null;}clearGuess();if(guessMap)guessMap.easeTo({center:[0,20],zoom:1.35});loadRoomRound();setupSoloClock();}catch(e){showPanoError(e.message||'No se pudo cargar la siguiente ronda.',true);toast(e.message||'No se pudo cargar la siguiente ronda.');}
 }
-function leaveGame(){if(streetFullscreen)toggleStreetFullscreen(false);if(isSolo){isSolo=false;wrDailyActive=false;wrDailySessionDate='';cleanupRoom();setScreen('home');wrDailyRender();return;}cleanupRoom();setScreen('home');toast('Has salido de la sala.');}
+function leaveGame(){if(wr78MatchLocked())return;if(streetFullscreen)toggleStreetFullscreen(false);if(isSolo){isSolo=false;wrDailyActive=false;wrDailySessionDate='';cleanupRoom();setScreen('home');wrDailyRender();return;}cleanupRoom();setScreen('home');toast('Has salido de la sala.');}
 // ===== V2 STABLE · AMIGOS PEERJS POR USUARIO (sin cuentas ni Supabase) =====
 // Solo permite encontrar nombres CONECTADOS. PeerJS es la señalización ya usada
 // por salas, no un directorio persistente de usuarios ni verificación de identidad.
@@ -3147,7 +3176,7 @@ document.addEventListener('click',ev=>{
   goldToggle:()=>{profile.gold=!profile.gold;previewFromInputs();toast(profile.gold?'Efecto dorado activado ✨':'Color normal activado');},
   saveProfileBtn:saveAvatarEditor,randomAvatarBtn:()=>{const pick=(a)=>a[Math.floor(Math.random()*a.length)];switchAvatarTab(pick(['classic','emoji']));if(workingAvatarMode==='emoji')setEmojiSelection(pick(WR_EMOJI_CHOICES));else{ $('hairStyle').value=pick(['short','spiky','long','curly','side','mohawk','bob']);$('accessory').value=pick(['none','glasses','shades','headphones','crown','bandana']);$('eyesStyle').value=pick(['normal','happy','laser','wink']);$('mouthStyle').value=pick(['smile','grin','cool','surprised']);}for(const id of ['avatarBg','avatarFrame','shirtColor'])$(id).value=pick(['#19253a','#742a46','#34314b','#0f585f','#dd3a52','#55ddec','#f5c64d']);previewFromInputs();},
   findFriendBtn:searchFriend,
-  lobbyBack:()=>{cleanupRoom();setScreen('home');},
+  lobbyBack:()=>{if(wr78MatchLocked())return;cleanupRoom();setScreen('home');},
   startGameBtn:()=>startOnlineRound(),micBtn:()=>toggleMic(),leaveGameBtn:()=>leaveGame(),
   nextRoundBtn:()=>{if(isSolo)nextSolo();else if(currentRoom?.status==='finished'){cleanupRoom();setScreen('home');}else hostNextRound();},
   clearGuessBtn:()=>clearGuess(),submitGuessBtn:()=>submitGuess()
@@ -3619,7 +3648,7 @@ function exportLauncher(){
   if(markup.length<150000 || !markup.includes('worldrivals-build-type') || !markup.includes('createModeSelect'))throw Error('No se pudo generar una copia completa del juego.');
   const blob=new Blob([markup],{type:'text/html;charset=utf-8'});
   const blobUrl=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=blobUrl;a.download='World Rivals V14.7.5.html';document.body.appendChild(a);a.click();a.remove();
+  a.href=blobUrl;a.download='World Rivals V14.7.8.html';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(blobUrl),30000);
   toast('✅ Juego completo exportado, sin launcher ni redirección a V8.4.');
  }catch(e){toast(sanitizeError(e));}
@@ -4210,4 +4239,31 @@ const paint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,180)));
 })();
 </script>
 <script id="wr411SpotifyCleanup">(()=>{for(const k of ['worldrivals49-spotify-session','worldrivals49-spotify-pkce'])try{sessionStorage.removeItem(k)}catch(_){};try{localStorage.removeItem('worldrivals49-spotify-client')}catch(_){};})();</script></body>
+<div id="wr77Match" hidden role="dialog" aria-modal="true" aria-label="Buscar partida"><div id="wr77Search"><div class="wr77-spinner"></div><h2 id="wr77SearchTitle">Buscando rival</h2><p id="wr77SearchText" role="status"></p><button class="btn btn-secondary" id="wr77Cancel" type="button">Cancelar búsqueda</button></div><div id="wr77Duel" hidden><div class="wr77-mode" id="wr77DuelMode">DUELO</div><div class="wr77-vs">VS</div><div class="wr77-fighters"><div class="wr77-fighter"><div class="wr77-av" id="wr77Left"></div><div class="wr77-name" id="wr77LeftName"></div><div class="wr77-sub" id="wr77LeftSub"></div></div><div class="wr77-fighter"><div class="wr77-av" id="wr77Right"></div><div class="wr77-name" id="wr77RightName"></div><div class="wr77-sub" id="wr77RightSub"></div></div></div></div></div><script id="wr77-match-script">
+const WR77_RANK='wr_ranked_1477';
+function wr77Rank(elo){return elo<400?'Bronce':elo<800?'Plata':elo<1200?'Oro':elo<1600?'Platino':elo<2000?'Diamante':elo<2400?'Campeón':'Gran Campeón';}
+function wr77Load(){try{const x=JSON.parse(localStorage.getItem(WR77_RANK)||'{}');return {elo:Number.isFinite(x.elo)?Math.max(0,Math.min(3000,Math.round(x.elo))):100,history:Array.isArray(x.history)?x.history:[]};}catch(_){return {elo:100,history:[]};}}
+function wr77Render(){const e=wr77Load().elo;$('wr77RankLabel').textContent=wr77Rank(e)+' · '+e+' ELO';}
+function wr77Settle(id,total){const r=wr77Load();if(currentRoom?.matchKind!=='ranked')return {id,before:r.elo,after:r.elo,delta:0};const old=r.history.find(x=>x.id===id);if(old)return old;const me=players.find(p=>p.uid===p2pUid),other=players.find(p=>p.uid!==p2pUid);if(!me||!other)return {id,before:r.elo,after:r.elo,delta:0};const diff=(me.score||0)-(other.score||0),before=r.elo,after=Math.max(0,Math.min(3000,before+Math.sign(diff)*25));const entry={id,before,after,delta:after-before,score:total};r.elo=after;r.history.push(entry);r.history=r.history.slice(-100);try{localStorage.setItem(WR77_RANK,JSON.stringify(r));}catch(_){}wr77Render();return entry;}
+let wr77SearchJob=null;
+const wr77Sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let wr78PrepTimer=null;
+function wr78MatchLocked(){return wr78EnteringMatch||!!(wrCloud?.match&&currentRoom?.status!=='finished');}
+function wr78RoomTitle(code){const kind=wrCloud?.match?.kind||currentRoom?.matchKind;return 'WORLD RIVALS · '+(kind==='ranked'?'CLASIFICATORIA':kind==='casual'?'ONLINE':code);}
+function wr78ClearPrepTimer(){if(wr78PrepTimer!==null)clearTimeout(wr78PrepTimer);wr78PrepTimer=null;}
+function wr77Overlay(show){$('wr77Match').hidden=!show;const app=document.querySelector('.app');if(app)app.inert=show;}
+function wr78Preparing(){
+ wr78EnteringMatch=true;document.body.classList.add('wr77-public');
+ const overlay=$('wr77Match');overlay.classList.remove('wr77-versus');overlay.classList.add('wr78-preparing');
+ $('wr77Duel').hidden=true;$('wr77Search').hidden=false;$('wr77Cancel').hidden=true;
+ $('wr77SearchTitle').textContent='Preparando el duelo';$('wr77SearchText').textContent='Sincronizando a los jugadores y buscando la primera ubicación…';
+ wr78ClearPrepTimer();wr78PrepTimer=setTimeout(()=>{if(wr78EnteringMatch){wr78EnteringMatch=false;wr77Overlay(false);document.body.classList.remove('wr77-public');wrJoinFailed('No se pudo preparar el duelo. Vuelve a buscar partida.');}},120000);
+}
+function wr77VS(m){$('wr77Search').hidden=true;$('wr77Duel').hidden=false;$('wr77Match').classList.add('wr77-versus');$('wr77DuelMode').textContent=m.kind==='ranked'?'CLASIFICATORIA · DUELO':'ONLINE · DUELO';$('wr77Left').innerHTML=avatarSvg(profile);$('wr77Right').innerHTML=avatarSvg({...defaultProfile,...wrCloudProfile(m.opponent).avatar});$('wr77LeftName').textContent=profile.name;$('wr77RightName').textContent=m.opponent?.name||'Rival';$('wr77LeftSub').textContent=m.kind==='ranked'?wr77Rank(wr77Load().elo)+' · '+wr77Load().elo+' ELO':'';$('wr77RightSub').textContent=m.kind==='ranked'?wr77Rank(m.opponentElo)+' · '+m.opponentElo+' ELO':'';}
+async function wr77Cancel(){const j=wr77SearchJob;if(!j||j.matched)return;j.cancelled=true;$('wr77SearchText').textContent='Cancelando búsqueda…';$('wr77Cancel').disabled=true;}
+async function wr77Find(kind){if(wr77SearchJob||wrCloudBusy||wrCloud)return;const j={cancelled:false,matched:false};wr77SearchJob=j;const overlay=$('wr77Match');overlay.classList.remove('wr77-versus','wr78-preparing');$('wr77Cancel').hidden=false;$('wr77Search').hidden=false;$('wr77Duel').hidden=true;$('wr77Cancel').disabled=false;$('wr77SearchTitle').textContent=kind==='ranked'?'Buscando rival clasificatorio':'Buscando partida online';$('wr77SearchText').textContent='Conectando a Supabase…';wr77Overlay(true);let logged=false;try{await wrCloudLogin();logged=true;const elo=wr77Load().elo,me=wrCloudProfile(profileForPlayer());let started=Date.now();while(!j.cancelled){const m=wrCloudCheck(await wrCloudClient.rpc('wr_match_tick',{p_kind:kind,p_elo:elo,p_profile:me}));if(j.cancelled)break;if(m?.state==='matched'){j.matched=true;wr78EnteringMatch=true;wr77VS(m);await wr77Sleep(3200);wr78Preparing();await wrCloudEnter(m.host,m.code,m);break;}$('wr77SearchText').textContent='Buscando jugadores con '+Math.max(0,elo-50)+'–'+Math.min(3000,elo+50)+' ELO · '+Math.floor((Date.now()-started)/1000)+' s';await wr77Sleep(2200);}}catch(e){console.error('Matchmaking',e);toast(e?.code==='PGRST202'?'Ejecuta el SQL de matchmaking V14.7.7 en Supabase.':String(e?.message||e));}finally{if(logged&&(!j.matched||!wrCloud)){try{await wrCloudClient.rpc('wr_match_cancel',{p_accept:false});}catch(_){}}wr77SearchJob=null;if(!wrCloud?.match){wr78EnteringMatch=false;wr78ClearPrepTimer();document.body.classList.remove('wr77-public');wr77Overlay(false);}else if(!wr78EnteringMatch){wr77Overlay(false);}}}
+async function wr77Accept(s){wrCloudCheck(await wrCloudClient.rpc('wr_match_cancel',{p_accept:true}));if(!s.host)return;const begin=Date.now();while(wrCloud===s&&currentRoom?.status==='lobby'){if(s.matchReady&&players.length===2){await startOnlineRound();if(currentRoom?.status==='playing')return;await wr77Sleep(2500);}else{if(Date.now()-begin>45000){wrJoinFailed('El rival no ha terminado de conectar. Vuelve a buscar partida.');return;}await wr77Sleep(500);}}}
+$('wr77Ranked').addEventListener('click',()=>wr77Find('ranked'));$('wr77Casual').addEventListener('click',()=>wr77Find('casual'));$('wr77Cancel').addEventListener('click',wr77Cancel);wr77Render();
+const wr77Visual=()=>document.body.classList.toggle('wr77-public',!!wrCloud?.match);new MutationObserver(wr77Visual).observe($('homeScreen'),{attributes:true,attributeFilter:['class']});new MutationObserver(wr77Visual).observe($('lobbyScreen'),{attributes:true,attributeFilter:['class']});new MutationObserver(wr77Visual).observe($('gameScreen'),{attributes:true,attributeFilter:['class']});
+</script>
 </html>
