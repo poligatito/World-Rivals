@@ -810,7 +810,29 @@ body.wr11-in-game .pano-badge,body.wr11-in-game .play-hud{backdrop-filter:none!i
 }
 </style><style>
 #wrOwnedSkinGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;margin:10px 0 14px;max-height:340px;overflow:auto;padding:3px}.wr-owned-skin{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;background:#1b2232;border:1px solid #536079;border-radius:10px;color:#eef4ff;cursor:pointer;text-align:center;font:inherit;font-size:12px;overflow:hidden}.wr-owned-skin svg{width:100%;height:auto;display:block}.wr-owned-skin.active{border-color:#5ee5cf;box-shadow:0 0 0 2px #5ee5cf55}.wr-owned-skin small{color:#a7bdca}.wr-edit-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:560px){.wr-edit-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}#wrPhotoStatus[data-skin-warning="1"]{color:#ff8792!important}#wrRemoveSkin{margin-bottom:10px}
-</style></head>
+</style><style>
+/* Round results: keep the actual Liberty map inside the native fullscreen element. */
+#resultBanner.wr-round-map{grid-template-columns:minmax(0,1fr) minmax(210px,29%);gap:clamp(10px,1.4vw,24px);padding:clamp(10px,2vw,30px);align-items:stretch;justify-items:stretch;overflow:auto;z-index:90!important;animation:none!important;grid-template-rows:minmax(0,1fr)}
+#resultBanner.wr-round-map .result-inner{width:100%;min-width:0;max-height:100%;overflow:auto;align-self:center;padding:clamp(12px,1.6vw,25px);overflow-wrap:anywhere;}
+#resultBanner.wr-round-map .result-inner p{font-size:clamp(13px,1vw,17px);color:#e2e8f4;line-height:1.55}
+#resultBanner.wr-round-map .result-score{font-size:clamp(25px,3vw,44px);margin:10px 0}
+#resultBanner.wr-round-map .result-inner .btn{width:100%;white-space:normal}
+.wr-round-result-map{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid #6de9ff90;border-radius:17px;background:#0d1822;box-shadow:0 12px 40px #0007}
+.wr-round-map-head,.wr-round-map-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 15px;color:#d4f4ff;font-size:12px;flex-shrink:0}
+.wr-round-map-head b{letter-spacing:.07em;color:#e3faff}
+.wr-round-map-head span{color:#a7bac8}
+.wr-round-map-legend{justify-content:center;gap:20px;padding:10px}
+.wr-round-map-legend span{display:inline-flex;align-items:center;gap:6px}
+.wr-result-dot{width:12px;height:12px;border:1px solid #fff9;border-radius:50%;display:inline-block}
+.wr-result-target{background:#52d6a2}.wr-result-guess{background:#f04450}
+#wrRoundResultMapSlot{flex:1;min-height:120px;min-width:0;position:relative;overflow:hidden}
+#wrRoundResultMapSlot #miniGuessMap{height:100%!important;width:100%!important;position:absolute;inset:0;min-height:0}
+#wrRoundResultMapSlot #miniGuessMap .maplibregl-ctrl-attrib{font-size:10px!important}
+#streetPanel:has(#resultBanner.wr-round-map:not(.hidden)) #miniMapDock{visibility:hidden;pointer-events:none}
+@media(max-width:690px) and (orientation:portrait){#resultBanner.wr-round-map{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(210px,1fr) auto;gap:8px;padding:8px}#resultBanner.wr-round-map .result-inner{max-height:none;align-self:start;padding:9px}#resultBanner.wr-round-map .result-icon{display:none}#resultBanner.wr-round-map h2{font-size:17px;margin:4px 0}#resultBanner.wr-round-map .result-score{margin:4px 0}#resultBanner.wr-round-map .result-inner p{margin:5px 0}.wr-round-map-head,.wr-round-map-legend{padding:7px 9px}}
+@media(max-height:460px) and (orientation:landscape){#resultBanner.wr-round-map{padding:7px;gap:8px}#resultBanner.wr-round-map .result-icon{display:none}#resultBanner.wr-round-map .result-inner h2{font-size:17px;margin:4px 0}#resultBanner.wr-round-map .result-inner{padding:9px}.wr-round-map-head,.wr-round-map-legend{padding:6px 9px}}
+</style>
+</head>
 <body><div id="wr47Load" class="wr47-load" role="status" aria-live="polite" aria-label="Cargando WORLD RIVALS">
  <div class="wr47-load-photo" aria-hidden="true"></div>
  <div class="wr47-load-content">
@@ -901,7 +923,7 @@ body.wr11-in-game .pano-badge,body.wr11-in-game .play-hud{backdrop-filter:none!i
 <div id="chatDock" class="hud-panel chat-dock" aria-hidden="true">
 <div class="panel-top"><b>💬 CHAT DE SALA</b><button class="hud-close" type="button" data-ui-close="true" aria-label="Cerrar chat">✕</button></div>
 <div id="chatMessages" class="chat-messages"><div class="muted tiny">Los mensajes de la sala aparecerán aquí.</div></div>
-<form id="chatForm" class="chat-form"><input id="chatInput" class="field" maxlength="300" placeholder="Escribe un mensaje..." autocomplete="off" aria-label="Mensaje"><button class="btn btn-primary" type="submit" aria-label="Enviar mensaje">➤</button></form></div><div id="miniMapDock" class="mini-map-dock hidden" aria-label="Minimapa de respuestas 2D"><div class="mini-map-head"><b>🗺️ TU MAPA 2D</b><span>↗ PASA EL RATÓN PARA AMPLIAR</span></div><div id="miniGuessMap"></div><div class="mini-map-actions"><button type="button" id="miniClearGuessBtn" class="mini-clear-btn">⌫ BORRAR</button><button type="button" id="miniSubmitGuessBtn" class="mini-submit-btn">CONFIRMAR PIN ➜</button></div></div><div id="streetModeTip" class="mode-tip hidden"><b>Modo exploración</b>Algunos proveedores incluyen sus propios controles o rótulos, pero he tapado la pista más fuerte de arriba a la izquierda.</div><div id="waitingBanner" class="wait-banner hidden" aria-live="polite"><div class="wait-spinner"></div><div class="eyebrow">RONDA EN CURSO</div><h2 id="waitingTitle">¡Respuesta enviada!</h2><p id="waitingText">Esperando a los demás jugadores...</p><div class="wait-progress"><div id="waitingProgressBar"></div></div><div id="waitingCount" class="wait-count">0 / 0 jugadores han respondido</div><div id="waitingPlayers" class="wait-players"></div></div><div id="resultBanner" class="result-banner hidden"><div class="result-inner"><div class="result-icon">🏁</div><div class="eyebrow">RONDA COMPLETADA</div><h2 id="resultTitle">¡Buen intento!</h2><div class="result-score" id="resultScore">0 pts</div><p id="resultText">Tu estimación ha sido registrada.</p><div id="wrEloResults" class="wr-elo-results hidden" aria-live="polite"></div><div id="wr4MatchXP" style="display:none;color:#ffe09a;font-size:12px;text-align:center;padding:8px 0"></div><button class="btn btn-primary" id="nextRoundBtn">Siguiente ronda →</button></div></div></section>
+<form id="chatForm" class="chat-form"><input id="chatInput" class="field" maxlength="300" placeholder="Escribe un mensaje..." autocomplete="off" aria-label="Mensaje"><button class="btn btn-primary" type="submit" aria-label="Enviar mensaje">➤</button></form></div><div id="miniMapDock" class="mini-map-dock hidden" aria-label="Minimapa de respuestas 2D"><div class="mini-map-head"><b>🗺️ TU MAPA 2D</b><span>↗ PASA EL RATÓN PARA AMPLIAR</span></div><div id="miniGuessMap"></div><div class="mini-map-actions"><button type="button" id="miniClearGuessBtn" class="mini-clear-btn">⌫ BORRAR</button><button type="button" id="miniSubmitGuessBtn" class="mini-submit-btn">CONFIRMAR PIN ➜</button></div></div><div id="streetModeTip" class="mode-tip hidden"><b>Modo exploración</b>Algunos proveedores incluyen sus propios controles o rótulos, pero he tapado la pista más fuerte de arriba a la izquierda.</div><div id="waitingBanner" class="wait-banner hidden" aria-live="polite"><div class="wait-spinner"></div><div class="eyebrow">RONDA EN CURSO</div><h2 id="waitingTitle">¡Respuesta enviada!</h2><p id="waitingText">Esperando a los demás jugadores...</p><div class="wait-progress"><div id="waitingProgressBar"></div></div><div id="waitingCount" class="wait-count">0 / 0 jugadores han respondido</div><div id="waitingPlayers" class="wait-players"></div></div><div id="resultBanner" class="result-banner hidden"><section id="wrRoundResultMap" class="wr-round-result-map hidden" aria-label="Mapa del resultado de la ronda"><div class="wr-round-map-head"><b>📍 UBICACIÓN CORRECTA</b><span>Resultado de la ronda</span></div><div id="wrRoundResultMapSlot"></div><div class="wr-round-map-legend"><span><i class="wr-result-dot wr-result-target"></i>Lugar correcto</span><span id="wrRoundGuessLegend"><i class="wr-result-dot wr-result-guess"></i>Tu pin</span></div></section><div class="result-inner"><div class="result-icon">🏁</div><div class="eyebrow">RONDA COMPLETADA</div><h2 id="resultTitle">¡Buen intento!</h2><div class="result-score" id="resultScore">0 pts</div><p id="resultText">Tu estimación ha sido registrada.</p><div id="wrEloResults" class="wr-elo-results hidden" aria-live="polite"></div><div id="wr4MatchXP" style="display:none;color:#ffe09a;font-size:12px;text-align:center;padding:8px 0"></div><button class="btn btn-primary" id="nextRoundBtn">Siguiente ronda →</button></div></div></section>
   <aside class="game-side">
    <div class="map-card"><div class="map-head"><b>📍 ¿DÓNDE ESTÁS?</b><span>Haz clic para colocar tu pin</span></div><div id="guessMap"></div><div class="map-actions"><button class="btn btn-secondary btn-small" id="clearGuessBtn">Borrar pin</button><button class="btn btn-primary btn-small" id="submitGuessBtn">Confirmar →</button></div></div>
    <div class="score-card"><div class="score-card-head"><b>🏆 CLASIFICACIÓN</b><span id="scorePlayersCount">0 jugadores</span></div><div id="scorePlayers"></div></div>
@@ -1097,15 +1119,19 @@ function wrImageFromData(data){return new Promise((resolve,reject)=>{const img=n
 async function loadAvatarPhoto(file){if(!file)return;if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type)||file.size>12*1024*1024){toast('Selecciona JPG, PNG o WebP de hasta 12 MB.');return;}const job=++photoScanId;photoScanBusy=true;const objectUrl=URL.createObjectURL(file);wrPhotoNotice('Comprobando si la imagen contiene una skin de la tienda…');try{const img=await wrImageFromData(objectUrl);const match=await window.WR4.detectSkinPhoto(img);if(job!==photoScanId||!avatarEditing)return;if(match){$('avatarPhotoFile').value='';wrPhotoNotice('⛔ La foto contiene una skin de la tienda. Equípala desde Skins si la tienes comprada.',true);toast('No se admiten capturas de skins como foto.');return;}photoImage=img;$('avatarZoom').value=100;$('avatarPhotoX').value=0;$('avatarPhotoY').value=0;cropAvatarPhoto();wrPhotoNotice('✅ Imagen comprobada y optimizada.');}catch(e){if(job===photoScanId&&avatarEditing){$('avatarPhotoFile').value='';wrPhotoNotice('No se pudo comprobar la imagen. Prueba JPG, PNG o WebP.',true);}}finally{URL.revokeObjectURL(objectUrl);if(job===photoScanId)photoScanBusy=false;}}
 async function saveAvatarEditor(){if(photoScanBusy){toast('Espera a que termine la comprobación de la foto.');return;}if(workingAvatarMode==='photo'&&photoImage){clearTimeout(photoTask);cropAvatarPhoto();}const p=readAvatarInputs();if(p.avatarMode==='skin'&&!p.cosmetics.skin){toast('Selecciona una skin que tengas comprada.');return;}if(p.avatarMode==='photo'){if(!safeAvatarPhoto(p.photoData)){toast('Selecciona una foto antes de guardar o usa otro tipo de avatar.');return;}const job=++photoScanId;photoScanBusy=true;try{wrPhotoNotice('Comprobando el recorte final…');const match=await window.WR4.detectSkinPhoto(await wrImageFromData(p.photoData));if(job!==photoScanId||!avatarEditing||workingAvatarMode!=='photo')return;if(match){wrPhotoNotice('⛔ Este recorte coincide con una skin. Elige otra foto o usa Skins.',true);toast('No se admiten capturas de skins como foto.');return;}}catch(e){wrPhotoNotice('No se pudo comprobar la foto. Inténtalo otra vez.',true);return;}finally{if(job===photoScanId)photoScanBusy=false;}}
 const previous={...profile};p.skinPreviousMode=p.avatarMode==='skin'?(previousAvatarMode==='skin'?'classic':previousAvatarMode):p.avatarMode;profile={...profile,...p};if(saveProfile()===false){profile=previous;renderProfile();return;}window.WR4?.commitSkin?.(p.cosmetics.skin||'');avatarEditing=false;photoScanId++;photoImage=null;$('profileModal').classList.add('hidden');toast('¡Personaje ULTRA guardado! 🎨');}
+let wrRoundMapState=null,wrRoundMapFit=null;
 function syncGuessMarkers(){
   const pos=myGuess?[myGuess.lng,myGuess.lat]:null;
   if(pos){
     if(guessMap){if(!guessMarker){guessMarker=new maplibregl.Marker({color:'#f04450',draggable:true}).setLngLat(pos).addTo(guessMap);guessMarker.on('dragend',()=>{const p=guessMarker.getLngLat();myGuess={lat:p.lat,lng:p.lng};syncGuessMarkers();});}else guessMarker.setLngLat(pos);}
-    if(miniGuessMap){if(!miniGuessMarker){miniGuessMarker=new maplibregl.Marker({color:'#f04450',draggable:true}).setLngLat(pos).addTo(miniGuessMap);miniGuessMarker.on('dragend',()=>{const p=miniGuessMarker.getLngLat();myGuess={lat:p.lat,lng:p.lng};syncGuessMarkers();});}else miniGuessMarker.setLngLat(pos);}
   }else{
     if(guessMarker){guessMarker.remove();guessMarker=null;}
-    if(miniGuessMarker){miniGuessMarker.remove();miniGuessMarker=null;}
   }
+  const miniPos=wrRoundMapState?(wrRoundMapState.guess?[wrRoundMapState.guess.lng,wrRoundMapState.guess.lat]:null):pos;
+  if(miniGuessMap&&miniPos){
+    if(!miniGuessMarker){miniGuessMarker=new maplibregl.Marker({color:'#f04450',draggable:!wrRoundMapState}).setLngLat(miniPos).addTo(miniGuessMap);miniGuessMarker.on('dragend',()=>{if(wrRoundMapState)return;const p=miniGuessMarker.getLngLat();myGuess={lat:p.lat,lng:p.lng};syncGuessMarkers();});}
+    else{miniGuessMarker.setLngLat(miniPos);miniGuessMarker.setDraggable(!wrRoundMapState);}
+  }else if(miniGuessMarker){miniGuessMarker.remove();miniGuessMarker=null;}
 
 }
 function placeGuess(lngLat){if((!guessMap&&!miniGuessMap)||!lngLat||currentRoom?.roundStatus==='results')return;if(!isSolo&&hasSubmittedThisRound())return;const lat=Number(lngLat.lat),lng=Number(lngLat.lng);if(!Number.isFinite(lat)||!Number.isFinite(lng))return;myGuess={lat,lng};syncGuessMarkers();}
@@ -1117,20 +1143,60 @@ function syncTargetMarkers(){
   if(miniGuessMap){if(miniTargetMarker)miniTargetMarker.remove();miniTargetMarker=new maplibregl.Marker({color:'#52d6a2'}).setLngLat(pos).addTo(miniGuessMap);}
 
 }
+function wrResultPoint(point){
+  if(!point||point.lat==null||point.lng==null)return null;
+  const lat=Number(point.lat),lng=Number(point.lng);
+  return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90?{lat,lng}:null;
+}
+function wrFitRoundResultMap(){
+  const state=wrRoundMapState,map=miniGuessMap,root=$('miniGuessMap');
+  if(!state||!map||!root.clientWidth||!root.clientHeight||!wrMapLoaded.miniGuessMap)return;
+  const size=root.clientWidth+'x'+root.clientHeight;
+  if(wrRoundMapFit?.map===map&&wrRoundMapFit.key===state.key&&wrRoundMapFit.size===size)return;
+  try{
+    map.resize();syncGuessMarkers();syncTargetMarkers();
+    const t=state.target,g=state.guess;
+    if(g){
+      // Fit the shorter span across the antimeridian, not almost the entire world.
+      const lng=t.lng+((((g.lng-t.lng)+180)%360+360)%360-180);
+      const bounds=new maplibregl.LngLatBounds([t.lng,t.lat],[t.lng,t.lat]);bounds.extend([lng,g.lat]);
+      map.fitBounds(bounds,{padding:Math.max(14,Math.min(58,Math.floor(Math.min(root.clientWidth,root.clientHeight)*.15))),maxZoom:10,duration:0});
+    }else map.jumpTo({center:[t.lng,t.lat],zoom:5});
+    wrRoundMapFit={map,key:state.key,size};
+  }catch(e){console.warn('Mapa de resultados',e);}
+}
+function wrOpenRoundResultMap(guess){
+  const target=wrResultPoint(currentRoom?.target);if(!target)return;
+  const g=wrResultPoint(guess),root=$('miniGuessMap'),slot=$('wrRoundResultMapSlot'),banner=$('resultBanner');
+  const key=[currentRoomId,currentRoom?.round,target.lat,target.lng,g?.lat,g?.lng].join(':');
+  if(wrRoundMapState?.key!==key)wrRoundMapFit=null;
+  wrRoundMapState={key,target,guess:g};
+  $('wrRoundGuessLegend').classList.toggle('hidden',!g);
+  banner.classList.add('wr-round-map');$('wrRoundResultMap').classList.remove('hidden');
+  if(root.parentNode!==slot)slot.appendChild(root);
+  if(!miniGuessMap)initMiniMap();
+  requestAnimationFrame(()=>{if(wrRoundMapState?.key!==key)return;if(miniGuessMap)miniGuessMap.resize();else initMiniMap();wrFitRoundResultMap();});
+}
+function wrCloseRoundResultMap(){
+  wrRoundMapState=null;wrRoundMapFit=null;
+  const root=$('miniGuessMap'),dock=$('miniMapDock');
+  if(root.parentNode!==dock)dock.insertBefore(root,dock.querySelector('.mini-map-actions'));
+  $('wrRoundResultMap').classList.add('hidden');$('resultBanner').classList.remove('wr-round-map');
+  if(miniTargetMarker){miniTargetMarker.remove();miniTargetMarker=null;}
+  if(miniGuessMarker){miniGuessMarker.remove();miniGuessMarker=null;}
+  requestAnimationFrame(()=>{if(!wrRoundMapState&&streetFullscreen&&miniGuessMap){miniGuessMap.resize();syncGuessMarkers();}});
+}
 function showTargetOnMap(guess){
-  if((!guessMap&&!miniGuessMap)||!currentRoom?.target)return;
-   syncTargetMarkers();
-  if(guess){
-
-    if((guessMap||miniGuessMap)&&window.maplibregl?.LngLatBounds){
+  if(!currentRoom?.target)return;
+  wrOpenRoundResultMap(guess);
+  syncTargetMarkers();
+  if(guessMap&&guessMap.getContainer().clientWidth&&guessMap.getContainer().clientHeight){
+    if(guess&&window.maplibregl?.LngLatBounds){
       const bounds=new maplibregl.LngLatBounds([guess.lng,guess.lat],[guess.lng,guess.lat]);bounds.extend([currentRoom.target.lng,currentRoom.target.lat]);
-      if(guessMap)guessMap.fitBounds(bounds,{padding:45,maxZoom:10});
-      if(miniGuessMap)miniGuessMap.fitBounds(bounds,{padding:35,maxZoom:10});
-    }
-  }else{
-    if(guessMap)guessMap.easeTo({center:[currentRoom.target.lng,currentRoom.target.lat],zoom:5});
-    if(miniGuessMap)miniGuessMap.easeTo({center:[currentRoom.target.lng,currentRoom.target.lat],zoom:4.5});
+      guessMap.fitBounds(bounds,{padding:45,maxZoom:10});
+    }else guessMap.easeTo({center:[currentRoom.target.lng,currentRoom.target.lat],zoom:5});
   }
+  wrFitRoundResultMap();
 }
 
 function distanceKm(a,b){const rad=x=>x*Math.PI/180,R=6371,dLat=rad(b.lat-a.lat),dLng=rad(b.lng-a.lng),x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
@@ -1399,7 +1465,7 @@ function wrInitMap(id){
     if(hasVectors()){
      if(!wrMapLoaded[id]){
       wrMapLoaded[id]=true;wrMapBusy[id]=false;clearTimeout(pending.retryTimer);wrMapStatus(id,'');
-      syncGuessMarkers();if(currentRoom?.roundStatus==='results'||currentRoom?.status==='finished')syncTargetMarkers();
+      syncGuessMarkers();if(currentRoom?.roundStatus==='results'||currentRoom?.status==='finished')syncTargetMarkers();if(id==='miniGuessMap')wrFitRoundResultMap();
       if(id==='guessMap'){mapsReady=true;wrResolveMap(true);updateConnection();if(streetFullscreen)initMiniMap();}
      }
      return;
@@ -1432,7 +1498,7 @@ function initGuessMap(){wrInitMap('guessMap')}
 function initMiniMap(){wrInitMap('miniGuessMap')}
 wrLoadMapLibre();
 window.addEventListener('online',()=>{for(const id of ['guessMap','miniGuessMap'])if(!wrMapLoaded[id])wrRetryMap(id)});
-if(window.ResizeObserver){const wrMapResizeObserver=new ResizeObserver(entries=>{for(const entry of entries){const id=entry.target.id;if(!entry.contentRect.width||!entry.contentRect.height)continue;try{if(wrMapObject(id))wrMapObject(id).resize();else if(!wrMapBusy[id])wrInitMap(id)}catch(e){console.warn('Map resize',e)}}});for(const id of ['guessMap','miniGuessMap'])if($(id))wrMapResizeObserver.observe($(id));}
+if(window.ResizeObserver){const wrMapResizeObserver=new ResizeObserver(entries=>{for(const entry of entries){const id=entry.target.id;if(!entry.contentRect.width||!entry.contentRect.height)continue;try{if(wrMapObject(id))wrMapObject(id).resize();else if(!wrMapBusy[id])wrInitMap(id);if(id==='miniGuessMap')wrFitRoundResultMap()}catch(e){console.warn('Map resize',e)}}});for(const id of ['guessMap','miniGuessMap'])if($(id))wrMapResizeObserver.observe($(id));}
 
 function updateFullscreenVisuals(next){
   streetFullscreen=!!next;
@@ -1445,7 +1511,7 @@ function updateFullscreenVisuals(next){
   if(streetFullscreen)initMiniMap();
   setTimeout(()=>{guessMap?.resize();miniGuessMap?.resize();syncGuessMarkers();},90);
   setTimeout(()=>{miniGuessMap?.resize();},390);
-  if(streetFullscreen&&myGuess&&miniGuessMap)miniGuessMap.easeTo({center:[myGuess.lng,myGuess.lat],zoom:3.2});
+  if(wrRoundMapState)requestAnimationFrame(wrFitRoundResultMap);else if(streetFullscreen&&myGuess&&miniGuessMap)miniGuessMap.easeTo({center:[myGuess.lng,myGuess.lat],zoom:3.2});
  }
  async function toggleStreetFullscreen(force){
    const next=typeof force==='boolean'?force:!streetFullscreen;
@@ -1915,7 +1981,7 @@ function loadRoomRound(){
  if(!currentRoom||!currentRoom.target)return;
  const key=currentRoomId+'-'+currentRoom.round+'-'+currentRoom.target.pano;
  if(loadedRoundKey===key)return;
- loadedRoundKey=key;roundSubmittedLocal=0;wrEloHide();$('waitingBanner')?.classList.add('hidden');clearGuess();if(targetMarker){targetMarker.remove();targetMarker=null}
+ loadedRoundKey=key;roundSubmittedLocal=0;wrCloseRoundResultMap();wrEloHide();$('waitingBanner')?.classList.add('hidden');clearGuess();if(targetMarker){targetMarker.remove();targetMarker=null}
  showPano(currentRoom.target).catch(e=>{toast('No se pudo abrir la fotografía: '+e.message)});
  $('roundLabel').textContent=`RONDA ${currentRoom.round} / ${currentRoom.rounds}`;
  $('resultBanner').classList.add('hidden');$('submitGuessBtn').disabled=Boolean(players.find(p=>p.uid===p2pUid)?.eliminated);$('submitGuessBtn').textContent=$('submitGuessBtn').disabled?'👁️ Espectador eliminado':'Confirmar →';
@@ -2496,6 +2562,7 @@ async function wrConfirmKick(){
 }
 
 function cleanupRoom(){
+ wrCloseRoundResultMap();
  wrCloudCleanup();
  wrClearJoinWatchdog();wrJoinTargetCode='';wrJoinRetryCount=0;wrJoinNonce++;
  wrStopGuestSync();
@@ -2630,6 +2697,7 @@ async function hostNextRound(){
  }catch(e){console.error('hostNextRound',e);toast(e.message||'No se pudo cargar la siguiente ronda.');}
 }
 function showFinalResults(){
+  wrCloseRoundResultMap();
   wrEndGameFullscreen();
   clearInterval(roundTimer);$('waitingBanner')?.classList.add('hidden');
   if(!isSolo&&currentRoom){
@@ -2801,6 +2869,7 @@ async function nextSolo(){
    if(wasDaily&&wrDailyActive)wrDailyFinished(final);
    wrSoloWasDaily=wasDaily;
    currentRoom.status='finished';currentRoom.roundStatus='finished';
+   wrCloseRoundResultMap();
    wrEndGameFullscreen();
    const elo=wrEloSettle(wrSoloGameId,final,localRounds,0,1);
    $('resultTitle').textContent=wasDaily?'🔥 Diario completado':'🏁 ¡Partida terminada!';
@@ -2811,7 +2880,7 @@ async function nextSolo(){
    $('submitGuessBtn').disabled=true;
    return;
   }
- localRound++;$('resultBanner').classList.add('hidden');showPanoLoading('Preparando una nueva calle de Google Street View.');try{const target=await wrTakeNextRound(localRound);currentRoom.target=target;currentRoom.round=localRound;currentRoom.roundStatus='playing';loadedRoundKey='';$('roundLabel').textContent=`RONDA ${localRound} / ${localRounds}`;$('resultBanner').classList.add('hidden');$('submitGuessBtn').disabled=false;$('submitGuessBtn').textContent='Confirmar →';if(targetMarker){targetMarker.remove();targetMarker=null;}clearGuess();if(guessMap)guessMap.easeTo({center:[0,20],zoom:1.35});loadRoomRound();setupSoloClock();}catch(e){showPanoError(e.message||'No se pudo cargar la siguiente ronda.',true);toast(e.message||'No se pudo cargar la siguiente ronda.');}
+ localRound++;$('resultBanner').classList.add('hidden');wrCloseRoundResultMap();showPanoLoading('Preparando una nueva calle de Google Street View.');try{const target=await wrTakeNextRound(localRound);currentRoom.target=target;currentRoom.round=localRound;currentRoom.roundStatus='playing';loadedRoundKey='';$('roundLabel').textContent=`RONDA ${localRound} / ${localRounds}`;$('resultBanner').classList.add('hidden');$('submitGuessBtn').disabled=false;$('submitGuessBtn').textContent='Confirmar →';if(targetMarker){targetMarker.remove();targetMarker=null;}clearGuess();if(guessMap)guessMap.easeTo({center:[0,20],zoom:1.35});loadRoomRound();setupSoloClock();}catch(e){showPanoError(e.message||'No se pudo cargar la siguiente ronda.',true);toast(e.message||'No se pudo cargar la siguiente ronda.');}
 }
 function leaveGame(){if(streetFullscreen)toggleStreetFullscreen(false);if(isSolo){isSolo=false;wrDailyActive=false;wrDailySessionDate='';cleanupRoom();setScreen('home');wrDailyRender();return;}cleanupRoom();setScreen('home');toast('Has salido de la sala.');}
 // ===== V2 STABLE · AMIGOS PEERJS POR USUARIO (sin cuentas ni Supabase) =====
