@@ -1,8 +1,8 @@
 {
   "format": "worldrivals-online-v2",
-  "version": "V14.8.4",
+  "version": "V14.8.5",
   "file": "world-rivals/game.html",
-  "sha256": "3f961d29a1afc83f67ee9c5d48850d950fa274bc2c04399c064b6c43fe44a4ce",
-  "publishedAt": "2026-12-11T11:12:34.274Z",
+  "sha256": "2e0cca3be89eec1b1cea77a75cc28d1b62571b0e6b7ccfe7eaf34c8e6e63b085",
+  "publishedAt": "2026-12-11T19:15:09.092Z",
   "requiresOnline": true
 }
